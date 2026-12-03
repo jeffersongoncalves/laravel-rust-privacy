@@ -2,6 +2,10 @@
 
 # Laravel Rust Privacy
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-rust-privacy?style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-privacy/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-rust-privacy/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-rust-privacy/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-rust-privacy?style=flat-square)](LICENSE.md)
+
 Privacy engine for [Laravel for Rust](https://laravel.com/rust). Declare which columns of your tables hold personal data, then use it for:
 
 - **Inventory**: list every declared column with its details.
