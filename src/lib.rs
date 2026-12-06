@@ -514,8 +514,7 @@ impl ServiceProvider for PrivacyServiceProvider {
     }
 
     fn register(&self, app: &mut Registrar) {
-        app.migrations()
-            .add(laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
         app.commands().add::<InventoryCommand>();
         app.commands().add::<RetentionCommand>();
         app.commands().add::<ReapplyCommand>();
@@ -623,3 +622,5 @@ impl VerifyCommand {
         }
     }
 }
+
+laravel::db::migrations!(fn migrations = "database/migrations");
