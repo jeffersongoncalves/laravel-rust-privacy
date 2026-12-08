@@ -1,5 +1,5 @@
 [package]
-name = "laravel-rust-privacy"
+name = "jeffersongoncalves-laravel-rust-privacy"
 version = "0.2.0"
 edition = "2024"
 rust-version = "1.99"
@@ -7,6 +7,9 @@ description = "Privacy engine for Laravel for Rust: personal data inventory, ano
 license = "MIT"
 repository = "https://github.com/jeffersongoncalves/laravel-rust-privacy"
 keywords = ["laravel", "privacy", "gdpr", "lgpd", "anonymization"]
+
+[lib]
+name = "laravel_rust_privacy"
 
 [dependencies]
 hex = "0.4"
