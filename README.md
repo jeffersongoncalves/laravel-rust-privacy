@@ -26,7 +26,7 @@ Rust port of [jeffersongoncalves/laravel-privacy](https://github.com/jeffersongo
 
 ```toml
 [dependencies]
-laravel-rust-privacy = { git = "https://github.com/jeffersongoncalves/laravel-rust-privacy" }
+laravel-rust-privacy = "0.2"
 ```
 
 The crate enables `laravel-rust`'s `database` feature. Your app picks the driver (`database-sqlite`, `database-mysql` or `database-postgres`).
