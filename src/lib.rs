@@ -12,7 +12,7 @@ use laravel::auth::Authenticatable;
 use laravel::config::{Config, Env};
 use laravel::console::clap;
 use laravel::container::Registrar;
-use laravel::db::{self, AnyRow, FromRow, Values, col};
+use laravel::db::{self, FromRow, Row, Values, col};
 use laravel::foundation::ServiceProvider;
 use laravel::time::Span;
 use serde_json::{Map, Value};
@@ -255,7 +255,7 @@ fn with_config<T>(read: impl FnOnce(&PrivacyConfig) -> T) -> T {
 pub struct Record(pub Map<String, Value>);
 
 impl FromRow for Record {
-    fn from_row(row: &AnyRow) -> laravel::Result<Self> {
+    fn from_row(row: &Row) -> laravel::Result<Self> {
         let names: Vec<String> = row.column_names().into_iter().map(str::to_owned).collect();
         Ok(Self(
             names
@@ -267,7 +267,7 @@ impl FromRow for Record {
     }
 }
 
-fn cell(row: &AnyRow, index: usize) -> Value {
+fn cell(row: &Row, index: usize) -> Value {
     if let Ok(value) = row.try_get::<Option<i64>>(index) {
         return value.map_or(Value::Null, Value::from);
     }
